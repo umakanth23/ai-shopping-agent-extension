@@ -1,0 +1,14 @@
+
+{
+  "manifest_version": 3,
+  "name": "AI Shopping Review Finder",
+  "version": "1.0.0",
+  "description": "Find relevant YouTube reviews for products while shopping.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Find Product Reviews"
+  },
+  "host_permissions": [
+    "http://localhost:3000/*"
+  ]
+}

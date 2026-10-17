@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Shopping Review Finder</title>
+  <style>
+    body {
+      width: 360px;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .video {
+      padding: 12px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .video a {
+      color: #1558b0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .meta {
+      margin-top: 5px;
+      color: #555;
+      font-size: 12px;
+    }
+
+    #status {
+      font-size: 13px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>Find Product Reviews</h2>
+
+  <form id="search-form">
+    <input
+      id="product-query"
+      type="text"
+      placeholder="e.g. LG 27US550-W monitor"
+      required
+    >
+    <button type="submit">Find Reviews</button>
+  </form>
+
+  <div id="status" role="status"></div>
+  <div id="results"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
