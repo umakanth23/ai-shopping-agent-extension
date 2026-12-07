@@ -4,11 +4,26 @@
   "name": "AI Shopping Review Finder",
   "version": "1.0.0",
   "description": "Find relevant YouTube reviews for products while shopping.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/*",
+        "https://www.amazon.com/*"
+      ],
+      "js": [
+        "amazon.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Find Product Reviews"
-  },
-  "host_permissions": [
-    "http://localhost:3000/*"
-  ]
+  }
 }

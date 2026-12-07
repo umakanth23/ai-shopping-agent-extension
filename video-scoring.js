@@ -1,5 +1,29 @@
 const { normalize } = require("./model-utils");
 
+
+function classifyVideo(title) {
+    const text = title.toLowerCase();
+
+    if (/\b(comparison|versus|vs\.?|compared)\b/i.test(text)) {
+        return "Comparison";
+    }
+
+    if (/\bunboxing\b/i.test(text)) {
+        return "Unboxing";
+    }
+
+    if (/\b(buying guide|should you buy|worth buying)\b/i.test(text)) {
+        return "Buying Guide";
+    }
+
+    if (/\b(review|reviews|reviewed|testing|tested|hands-on)\b/i.test(text)) {
+        return "Review";
+    }
+
+    return "Other";
+}
+
+
 function scoreVideo(video, query, model) {
     const title = video.snippet.title || "";
     const description = video.snippet.description || "";
@@ -184,11 +208,18 @@ const queryWords = query
     return {
         title,
         channel,
+        thumbnail:
+            video.snippet.thumbnails?.high?.url ||
+            video.snippet.thumbnails?.medium?.url ||
+            video.snippet.thumbnails?.default?.url ||
+            null,
         videoId: video.id.videoId,
         url: `https://www.youtube.com/watch?v=${video.id.videoId}`,
         score,
         matchType,
+        category: classifyVideo(title),
         scoreBreakdown
     };
+
 }
 module.exports = { scoreVideo };

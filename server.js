@@ -23,6 +23,8 @@ app.get("/api/search", async (req, res) => {
         const model = extractModel(query);
         const rankedVideos = rankVideos(videos, query, model);
 
+console.log("CATEGORY DEBUG:", rankedVideos[0]?.category);
+
         return res.json({
             query,
             detectedModel: model,
